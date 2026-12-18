@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MuseumGuard3D", "MuseumGuard3D.csproj", "{11107C56-1511-4D30-AB88-887AD43107DF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11107C56-1511-4D30-AB88-887AD43107DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11107C56-1511-4D30-AB88-887AD43107DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11107C56-1511-4D30-AB88-887AD43107DF}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{11107C56-1511-4D30-AB88-887AD43107DF}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{11107C56-1511-4D30-AB88-887AD43107DF}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{11107C56-1511-4D30-AB88-887AD43107DF}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal
