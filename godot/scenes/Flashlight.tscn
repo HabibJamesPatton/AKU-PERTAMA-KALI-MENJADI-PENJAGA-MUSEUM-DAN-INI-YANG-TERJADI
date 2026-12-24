@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmi6v3rmi5nvs"]
+
+[ext_resource type="Script" path="res://scripts/Flashlight.cs" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="Material_body"]
+albedo_color = Color(0.075, 0.085, 0.095, 1)
+metallic = 0.65
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="Mesh_body"]
+material = SubResource("Material_body")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Material_head"]
+albedo_color = Color(0.22, 0.24, 0.27, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_head"]
+material = SubResource("Material_head")
+top_radius = 0.06
+bottom_radius = 0.035
+height = 0.08
+
+[sub_resource type="CylinderMesh" id="Mesh_rim"]
+material = SubResource("Material_head")
+top_radius = 0.063
+bottom_radius = 0.063
+height = 0.018
+
+[sub_resource type="StandardMaterial3D" id="Material_lens"]
+shading_mode = 0
+albedo_color = Color(1, 0.94, 0.78, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_lens"]
+material = SubResource("Material_lens")
+top_radius = 0.054
+bottom_radius = 0.054
+height = 0.003
+
+[sub_resource type="SphereShape3D" id="Shape_wall_check"]
+radius = 0.07
+
+[node name="Flashlight" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -0.15)
+cast_shadow = 0
+mesh = SubResource("Mesh_head")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.193)
+cast_shadow = 0
+mesh = SubResource("Mesh_rim")
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.204)
+cast_shadow = 0
+mesh = SubResource("Mesh_lens")
+
+[node name="Beam" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.215)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 16.0
+spot_angle = 30.0
+spot_angle_attenuation = 0.8
+
+[node name="WallCheck" type="ShapeCast3D" parent="."]
+top_level = true
+enabled = false
+shape = SubResource("Shape_wall_check")
+collision_mask = 4294967295

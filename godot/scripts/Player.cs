@@ -10,15 +10,39 @@ public partial class Player : CharacterBody3D
 
 	private Node3D head;
 	private float pitch;
+	public Flashlight Flashlight { get; private set; }
+	private Label flashlightHint;
 
 	public override void _Ready()
 	{
+		// Floor detection must use the same vertical axis as gravity and jumping.
+		UpDirection = Vector3.Up;
 		head = GetNode<Node3D>("Head");
+		Flashlight = GetNode<Flashlight>("Head/Camera3D/Flashlight");
+		flashlightHint = GetNode<Label>("HUD/FlashlightHint");
+		Flashlight.Toggled += UpdateFlashlightHint;
+		UpdateFlashlightHint(Flashlight.IsOn);
 		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if (@event is InputEventMouseButton button && button.Pressed &&
+			button.ButtonIndex == MouseButton.Left &&
+			Input.MouseMode == Input.MouseModeEnum.Visible)
+		{
+			Input.MouseMode = Input.MouseModeEnum.Captured;
+			GetViewport().SetInputAsHandled();
+			return;
+		}
+
+		if (@event.IsActionPressed("flashlight_toggle") &&
+			Input.MouseMode == Input.MouseModeEnum.Captured)
+		{
+			Flashlight.Toggle();
+			GetViewport().SetInputAsHandled();
+		}
+
 		if (@event is InputEventMouseMotion mouse &&
 			Input.MouseMode == Input.MouseModeEnum.Captured)
 		{
@@ -35,6 +59,11 @@ public partial class Player : CharacterBody3D
 			Input.MouseMode = Input.MouseModeEnum.Visible;
 	}
 
+	private void UpdateFlashlightHint(bool isOn)
+	{
+		flashlightHint.Text = isOn ? "[F] Matikan senter" : "[F] Nyalakan senter";
+	}
+	
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector3 velocity = Velocity;
