@@ -1,82 +1,234 @@
-[gd_scene load_steps=2 format=3 uid="uid://50l0kohlnpji"]
+[gd_scene load_steps=7 format=3 uid="uid://50l0kohlnpji"]
+
+[ext_resource type="PackedScene" uid="uid://dfdrnqgfpbskg" path="res://scenes/Player.tscn" id="1_ys6gn"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2pmpj"]
 albedo_color = Color(0.411765, 0.388235, 0.372549, 1)
+
+[sub_resource type="Environment" id="Environment_k51g0"]
+background_mode = 1
+background_color = Color(0.0156863, 0.0196078, 0.0352941, 1)
+background_energy_multiplier = 0.0
+ambient_light_source = 2
+ambient_light_color = Color(0.341176, 0.4, 0.521569, 1)
+tonemap_mode = 3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0ayv3"]
+height = 3.0
+radius = 2.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yqdu0"]
+height = 3.0
+radius = 2.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d0vw0"]
+height = 3.0
+radius = 2.5
 
 [node name="Lantai1" type="Node3D"]
 
 [node name="Struktur" type="Node3D" parent="."]
 
 [node name="Lantai_Utama" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
-size = Vector3(28, 0.5, 16)
+size = Vector3(28, 0.2, 16)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Lantai_Tangga" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -11)
 use_collision = true
-size = Vector3(4, 0.5, 6)
+size = Vector3(3.6, 0.2, 6)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Dinding_Selatan" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 8)
 use_collision = true
-size = Vector3(28, 4, 0.5)
+size = Vector3(28, 3.6, 0.25)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Dinding_Utara_Kiri" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1.8, -8)
 use_collision = true
-size = Vector3(12, 4, 0.5)
+size = Vector3(13, 3.6, 0.25)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Dinding_Utara_Kanan" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.8, -8)
 use_collision = true
-size = Vector3(12, 4, 0.5)
+size = Vector3(13, 3.6, 0.25)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Dinding_Barat" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.8, 0)
 use_collision = true
-size = Vector3(0.5, 4, 16)
+size = Vector3(0.25, 3.6, 16)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Dinding_Timur" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.8, 0)
 use_collision = true
-size = Vector3(0.5, 4, 16)
+size = Vector3(0.25, 3.6, 16)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Sekat_Kiri_Utara" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.8, -4.5)
 use_collision = true
-size = Vector3(28, 0.5, 16)
+size = Vector3(0.25, 3.6, 7)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Sekat_Kiri_Selatan" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.8, 4.5)
 use_collision = true
-size = Vector3(28, 0.5, 16)
+size = Vector3(0.25, 3.6, 7)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Sekat_Kanan_Utara" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.8, -4.5)
 use_collision = true
-size = Vector3(28, 0.5, 16)
+size = Vector3(0.25, 3.6, 7)
 material = SubResource("ORMMaterial3D_2pmpj")
 
 [node name="Sekat_Kanan_Selatan" type="CSGBox3D" parent="Struktur"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.8, 4.5)
 use_collision = true
-size = Vector3(28, 0.5, 16)
+size = Vector3(0.25, 3.6, 7)
 material = SubResource("ORMMaterial3D_2pmpj")
+
+[node name="Dinding_Utara_LintelTangga" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -8)
+size = Vector3(2, 1.1, 0.25)
+
+[node name="Sekat_Kiri_Lintel" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.05, 0)
+size = Vector3(0.25, 1.1, 2)
+
+[node name="Sekat_Kanan_Lintel" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.05, 0)
+size = Vector3(0.25, 1.1, 2)
+
+[node name="Dinding_Tangga_Barat" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.8, -11)
+size = Vector3(0.25, 3.6, 6)
+
+[node name="Dinding_Tangga_Timur" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.8, -11)
+size = Vector3(0.25, 3.6, 6)
+
+[node name="Dinding_Tangga_Utara" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -14)
+size = Vector3(3.85, 3.6, 0.25)
+
+[node name="Plafon_Utama" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+size = Vector3(28, 0.2, 16)
+
+[node name="Plafon_Tangga" type="CSGBox3D" parent="Struktur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -11)
+size = Vector3(3.6, 0.2, 6)
 
 [node name="Placeholder" type="Node3D" parent="."]
 
+[node name="Placeholder_PanelUtama" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.2, -7.67)
+use_collision = true
+size = Vector3(1.2, 1.8, 0.4)
+
+[node name="Placeholder_PapanArah_A04" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.5)
+use_collision = true
+size = Vector3(1.2, 2, 0.2)
+
+[node name="Placeholder_PintuTangga" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -8)
+use_collision = true
+size = Vector3(2, 2.5, 0.2)
+
+[node name="Vitrin_Kiri_1" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1, -3.5)
+use_collision = true
+size = Vector3(1.2, 2, 3)
+
+[node name="Vitrin_Kiri_2" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1, 3.5)
+use_collision = true
+size = Vector3(1.2, 2, 3)
+
+[node name="Pedestal_S1" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.5, -6)
+use_collision = true
+
+[node name="Pedestal_S2" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.5, 6)
+use_collision = true
+
+[node name="Vitrin_Kanan_1" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1, 0)
+use_collision = true
+size = Vector3(3, 2, 1.5)
+
+[node name="Pedestal_S3" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.5, -5.5)
+use_collision = true
+
+[node name="Placeholder_S1" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.25, -6)
+use_collision = true
+size = Vector3(0.25, 0.4, 0.25)
+
+[node name="Placeholder_S2" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.25, 6)
+use_collision = true
+size = Vector3(0.25, 0.4, 0.25)
+
+[node name="Placeholder_S3" type="CSGBox3D" parent="Placeholder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.25, -5.5)
+use_collision = true
+size = Vector3(0.25, 0.4, 0.25)
+
 [node name="Spawn_PintuMasuk" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 6.5)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 0, 0)
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k51g0")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="EmergencyLights" type="Node3D" parent="Lighting"]
+
+[node name="LampuDarurat_Lobi" type="OmniLight3D" parent="Lighting/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0.5)
+light_color = Color(1, 0.85098, 0.65098, 1)
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="ZonaPemulihan_Lobi" type="Area3D" parent="Lighting/EmergencyLights/LampuDarurat_Lobi"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lighting/EmergencyLights/LampuDarurat_Lobi/ZonaPemulihan_Lobi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.65, 0)
+shape = SubResource("CylinderShape3D_0ayv3")
+
+[node name="LampuDarurat_SayapKiri" type="OmniLight3D" parent="Lighting/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3.15, 0)
+
+[node name="ZonaPemulihan_SayapKiri" type="Area3D" parent="Lighting/EmergencyLights/LampuDarurat_SayapKiri"]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lighting/EmergencyLights/LampuDarurat_SayapKiri/ZonaPemulihan_SayapKiri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.65, 0)
+shape = SubResource("CylinderShape3D_yqdu0")
+
+[node name="LampuDarurat_SayapKanan" type="OmniLight3D" parent="Lighting/EmergencyLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.15, 0)
+
+[node name="ZonaPemulihan_SayapKanan" type="Area3D" parent="Lighting/EmergencyLights/LampuDarurat_SayapKanan"]
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Lighting/EmergencyLights/LampuDarurat_SayapKanan/ZonaPemulihan_SayapKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.65, 0)
+shape = SubResource("CylinderShape3D_d0vw0")
+
+[node name="Player" parent="." instance=ExtResource("1_ys6gn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6.5)
