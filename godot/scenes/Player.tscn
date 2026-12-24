@@ -1,10 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://dfdrnqgfpbskg"]
+[gd_scene load_steps=4 format=3 uid="uid://dfdrnqgfpbskg"]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://cmi6v3rmi5nvs" path="res://scenes/Flashlight.tscn" id="2_flashlight"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_67dm8"]
 radius = 0.35
 height = 1.8
 
 [node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -14,3 +18,23 @@ shape = SubResource("CapsuleShape3D_67dm8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="Flashlight" parent="Head/Camera3D" instance=ExtResource("2_flashlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.2, -0.4)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="FlashlightHint" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -56.0
+offset_right = 300.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+text = "[F] Matikan senter"
