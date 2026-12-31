@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3 uid="uid://blofhhqwjrf8g"]
+
+[ext_resource type="Script" path="res://scripts/PlayerHud.cs" id="1_hud"]
+
+[sub_resource type="Shader" id="Shader_sanity"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+void fragment() {
+	vec2 centered = UV * 2.0 - 1.0;
+	float edge = smoothstep(0.45, 1.2, length(centered));
+	COLOR = vec4(0.02, 0.012, 0.016, COLOR.a * edge * 0.92);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sanity"]
+shader = SubResource("Shader_sanity")
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font_size = 18
+outline_size = 5
+outline_color = Color(0.04, 0.05, 0.07, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="SanityVignette" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_sanity")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Objective" type="Label" parent="."]
+anchors_preset = -1
+anchor_right = 0.62
+offset_left = 24.0
+offset_top = 20.0
+offset_bottom = 74.0
+label_settings = SubResource("LabelSettings_hud")
+autowrap_mode = 3
+
+[node name="Counter" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.65
+anchor_right = 1.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 55.0
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 2
+
+[node name="Crosshair" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+text = "+"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+visible = false
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 1.0
+anchor_right = 0.85
+anchor_bottom = 1.0
+offset_top = -136.0
+offset_bottom = -68.0
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="InteractionHint" type="Label" parent="."]
+visible = false
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.5
+anchor_right = 0.85
+anchor_bottom = 0.5
+offset_top = 32.0
+offset_bottom = 62.0
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FlashlightHint" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 300.0
+offset_bottom = -20.0
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="SubtitleTimer" type="Timer" parent="."]
+one_shot = true

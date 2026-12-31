@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://cmi6v3rmi5nvs"]
+[gd_scene load_steps=9 format=3 uid="uid://cmi6v3rmi5nvs"]
 
 [ext_resource type="Script" path="res://scripts/Flashlight.cs" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b2wtxgbf23p1t" path="res://assets/models/senter.glb" id="2_rd557"]
 
 [sub_resource type="StandardMaterial3D" id="Material_body"]
 albedo_color = Color(0.075, 0.085, 0.095, 1)
@@ -30,41 +31,36 @@ top_radius = 0.063
 bottom_radius = 0.063
 height = 0.018
 
-[sub_resource type="StandardMaterial3D" id="Material_lens"]
-shading_mode = 0
-albedo_color = Color(1, 0.94, 0.78, 1)
-
-[sub_resource type="CylinderMesh" id="Mesh_lens"]
-material = SubResource("Material_lens")
-top_radius = 0.054
-bottom_radius = 0.054
-height = 0.003
-
 [sub_resource type="SphereShape3D" id="Shape_wall_check"]
 radius = 0.07
 
 [node name="Flashlight" type="Node3D"]
 script = ExtResource("1_script")
 
+[node name="senter" parent="." instance=ExtResource("2_rd557")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_body")
 
 [node name="Head" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -0.15)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_head")
 
 [node name="Rim" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.193)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_rim")
 
 [node name="Lens" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.204)
 cast_shadow = 0
-mesh = SubResource("Mesh_lens")
 
 [node name="Beam" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.215)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/seal_keys/SealKeyPickup.tscn" id="1_pickup"]
+[ext_resource type="PackedScene" path="res://assets/models/kunci_segel_1.glb" id="2_model"]
+
+[node name="SealKey1" instance=ExtResource("1_pickup")]
+Variant = 0
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
